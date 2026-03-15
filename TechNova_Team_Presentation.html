@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TechNova – Team Presentation Document</title>
+<style>
+  /* ── SCREEN STYLES ─────────────────────────────────────────── */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #f4f6fa;
+    color: #1a1a2e;
+    font-size: 13pt;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 60px 70px;
+  }
+
+  /* Headings */
+  h1 { font-size: 2.4rem; font-weight: 900; color: #4f46e5; margin-bottom: 0.2rem; }
+  h2 {
+    font-size: 1.5rem; font-weight: 800; color: #4f46e5;
+    border-left: 5px solid #4f46e5; padding-left: 14px;
+    margin-top: 2.5rem; margin-bottom: 1rem;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 1.05rem; font-weight: 700; color: #1a1a2e;
+    margin-top: 1.4rem; margin-bottom: 0.4rem;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 0.97rem; font-weight: 700; color: #4f46e5;
+    margin-top: 1.2rem; margin-bottom: 0.25rem;
+    page-break-after: avoid;
+  }
+
+  p  { line-height: 1.8; margin: 0.4rem 0 0.9rem 0; color: #333; }
+  ul { padding-left: 1.4rem; margin: 0.4rem 0 0.9rem 0; }
+  li { line-height: 1.85; color: #444; }
+
+  /* Inline code */
+  code {
+    background: #eef0ff;
+    color: #3730a3;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* Code blocks — LIGHT background so PDF looks clean */
+  pre {
+    background: #f1f3ff;
+    border: 1.5px solid #c7d2fe;
+    border-left: 4px solid #4f46e5;
+    color: #1e1b4b;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.82em;
+    line-height: 1.65;
+    margin: 0.8rem 0 1.3rem 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  /* Cover */
+  .cover {
+    text-align: center;
+    padding: 50px 0 35px 0;
+    border-bottom: 3px solid #e0e7ff;
+    margin-bottom: 2.5rem;
+    page-break-after: avoid;
+  }
+  .cover h1 { font-size: 2.8rem; }
+  .cover .sub { font-size: 1rem; color: #6b7280; margin-top: 0.4rem; }
+  .cover .badge {
+    display: inline-block;
+    background: #e0e7ff; color: #4f46e5;
+    font-weight: 700; border-radius: 30px;
+    padding: 5px 20px; font-size: 0.9rem; margin-top: 1rem;
+  }
+
+  /* Member card */
+  .member-card {
+    background: #f8f7ff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin: 1.2rem 0;
+    page-break-inside: avoid;
+  }
+  .member-card .name  { font-size: 1.2rem; font-weight: 800; color: #1a1a2e; }
+  .member-card .role  { font-size: 0.9rem; color: #4f46e5; font-weight: 600; margin-bottom: 0.4rem; }
+  .member-card .desc  { font-size: 0.9rem; color: #555; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0 1.8rem 0;
+    font-size: 0.9rem;
+    page-break-inside: avoid;
+  }
+  th {
+    background: #4f46e5; color: #fff;
+    padding: 9px 13px; text-align: left;
+  }
+  td { padding: 8px 13px; border-bottom: 1px solid #e5e7eb; }
+  tr:nth-child(even) td { background: #f8f7ff; }
+
+  /* Tip boxes */
+  .tip {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 9px 15px;
+    border-radius: 6px;
+    margin: 0.8rem 0 1rem 0;
+    font-size: 0.88rem;
+    color: #78350f;
+    page-break-inside: avoid;
+  }
+
+  /* Dividers */
+  .section-divider {
+    border: none;
+    border-top: 2px dashed #e0e7ff;
+    margin: 2.5rem 0;
+  }
+
+  /* ── PRINT / PDF STYLES ────────────────────────────────────── */
+  @media print {
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 18mm;
+    }
+
+    body  { background: white; font-size: 10.5pt; }
+    .page { padding: 0; max-width: 100%; box-shadow: none; }
+
+    /* Force light code blocks — no dark background in PDF */
+    pre {
+      background: #f5f6ff !important;
+      color: #1e1b4b !important;
+      border: 1.5px solid #c7d2fe !important;
+      border-left: 4px solid #4f46e5 !important;
+      font-size: 7.5pt !important;
+      page-break-inside: avoid;
+    }
+    pre code { color: #1e1b4b !important; background: none !important; }
+    code { background: #eef0ff !important; color: #3730a3 !important; }
+
+    /* Keep these blocks together — no splitting across pages */
+    .member-card  { page-break-inside: avoid; }
+    .tip          { page-break-inside: avoid; }
+    table         { page-break-inside: avoid; }
+    h2, h3, h4    { page-break-after: avoid; }
+
+    /* Page breaks before major sections */
+    h2 { page-break-before: auto; }
+
+    /* Force a page break before each member section (h2 with number 3+) */
+    .member-section { page-break-before: always; }
+
+    /* Cover stays on its own page */
+    .cover { page-break-after: always; border-bottom: none; }
+
+    /* Hide screen-only decorative shadow etc */
+    .page { box-shadow: none !important; }
+
+    /* Dividers */
+    .section-divider { border-top: 1px solid #d1d5db; margin: 1.5rem 0; }
+
+    /* Make sure links print as plain text */
+    a { color: #4f46e5 !important; text-decoration: none; }
+
+    /* Tables */
+    th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .member-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div style="font-size:3rem;">🛒</div>
+    <h1>TechNova E-Commerce</h1>
+    <div class="sub">Team Presentation Document — Principal Review</div>
+    <div class="sub">College Exam Project &nbsp;·&nbsp; React JS &nbsp;·&nbsp; March 2026</div>
+    <div class="badge">📋 Prepared for Principal Sir · Confidential</div>
+  </div>
+
+  <!-- PROJECT OVERVIEW -->
+  <h2>1. Project Overview</h2>
+  <p><strong>TechNova</strong> is a fully functional, modern e-commerce website built using <strong>React JS</strong>. The project demonstrates real-world front-end development skills including component-based architecture, client-side routing, global state management, and responsive design.</p>
+  <p>The website allows users to <strong>browse products, add them to a cart, manage quantities, and complete a checkout flow</strong> — all inside a premium dark-themed UI.</p>
+
+  <h3>Tech Stack Used</h3>
+  <table>
+    <tr><th>Technology</th><th>Purpose</th></tr>
+    <tr><td><code>React JS (v19)</code></td><td>Core UI framework — component-based structure</td></tr>
+    <tr><td><code>Vite</code></td><td>Build tool and development server</td></tr>
+    <tr><td><code>React Router DOM (v7)</code></td><td>Page routing and navigation between pages</td></tr>
+    <tr><td><code>React Context API</code></td><td>Global cart state shared across all components</td></tr>
+    <tr><td><code>localStorage</code></td><td>Persisting cart data across browser sessions</td></tr>
+    <tr><td><code>lucide-react</code></td><td>Icon library used throughout the UI</td></tr>
+    <tr><td><code>CSS Variables</code></td><td>Theming system (colours, backgrounds, borders)</td></tr>
+    <tr><td><code>Google Fonts (Inter)</code></td><td>Modern, clean typography</td></tr>
+  </table>
+
+  <h3>Project File Structure</h3>
+  <pre>project/
+├── src/
+│   ├── App.jsx              ← Root component with all routes
+│   ├── main.jsx             ← Entry point, wraps app in CartProvider
+│   ├── index.css            ← Global design system (colours, fonts)
+│   ├── context/
+│   │   └── CartContext.jsx  ← Global cart state (Malik Rehan)
+│   ├── data/
+│   │   └── products.js      ← Product catalog data
+│   ├── pages/
+│   │   ├── Home.jsx         ← Landing page (Manjunath)
+│   │   ├── Products.jsx     ← Shop/catalogue page (Mustaqeem + Manjunath)
+│   │   ├── Checkout.jsx     ← Checkout page (Malik Rehan)
+│   │   ├── AboutUs.jsx      ← About page (Abuzar)
+│   │   └── ContactUs.jsx    ← Contact page (Machendra)
+│   └── components/
+│       ├── Navbar.jsx       ← Navigation bar (all pages)
+│       ├── Footer.jsx       ← Footer (all pages)
+│       ├── ProductCard.jsx  ← Reusable product card component
+│       └── CartModal.jsx    ← Slide-in cart panel (Malik Rehan)</pre>
+
+  <hr class="section-divider"/>
+
+  <!-- TEAM OVERVIEW TABLE -->
+  <h2>2. Team Members &amp; Roles</h2>
+  <table>
+    <tr><th>Name</th><th>Role</th><th>Files Responsible For</th></tr>
+    <tr><td><strong>Malik Rehan Mulla</strong></td><td>Cart &amp; Checkout</td><td>CartContext.jsx, CartModal.jsx, Checkout.jsx</td></tr>
+    <tr><td><strong>Manjunath</strong></td><td>Home &amp; Product Page</td><td>Home.jsx, Products.jsx, ProductCard.jsx</td></tr>
+    <tr><td><strong>Mustaqeem</strong></td><td>Shop Page (Filtering/Search)</td><td>Products.jsx (search &amp; filter logic)</td></tr>
+    <tr><td><strong>Machendra</strong></td><td>Contact Page</td><td>ContactUs.jsx</td></tr>
+    <tr><td><strong>Abuzar</strong></td><td>About Us Page</td><td>AboutUs.jsx</td></tr>
+  </table>
+
+  <hr class="section-divider"/>
+
+  <!-- MEMBER 1: MALIK REHAN -->
+  <div class="member-section">
+  <h2>3. Malik Rehan Mulla — Cart &amp; Checkout</h2>
+  <div class="member-card">
+    <div class="name">💻 Malik Rehan Mulla</div>
+    <div class="role">Lead Developer — Shopping Cart &amp; Checkout Page</div>
+    <div class="desc">Responsible for the entire shopping cart system and order flow. Implemented global state management using React Context API so the cart is accessible from every page of the website.</div>
+  </div>
+
+  <h3>What He Built</h3>
+  <ul>
+    <li><strong>CartContext.jsx</strong> — A global "store" for cart data using React's Context API</li>
+    <li><strong>CartModal.jsx</strong> — A slide-in cart panel (opens from the Navbar icon)</li>
+    <li><strong>Checkout.jsx</strong> — A secure checkout form with contact, shipping, and payment sections</li>
+  </ul>
+
+  <h3>Key Concepts to Explain</h3>
+
+  <h4>1. React Context API (Global State)</h4>
+  <p>The <code>CartContext</code> is the "brain" of the cart system. It is created once and shared across the entire app. Any component can read from or write to the cart without passing data through props.</p>
+  <pre>// CartContext.jsx — Creating the context
+const CartContext = createContext();
+
+// Custom hook so any component can use the cart easily
+export const useCart = () =&gt; useContext(CartContext);
+
+// CartProvider wraps the whole app
+export const CartProvider = ({ children }) =&gt; {
+  const [cartItems, setCartItems] = useState(() =&gt; {
+    // Load from localStorage — cart is saved after page refresh
+    const saved = localStorage.getItem('cartItems');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  // Whenever cartItems changes, save to localStorage
+  useEffect(() =&gt; {
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }, [cartItems]);
+}</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "We used Context API instead of passing props to every component. This is like a global variable that any page can access. We also saved it to localStorage so even if the user refreshes the page, their cart items are not lost."</div>
+
+  <h4>2. Add to Cart Logic (Handling Duplicates)</h4>
+  <pre>// If the product is already in cart, just increase its quantity
+const addToCart = (product) =&gt; {
+  setCartItems(prev =&gt; {
+    const existing = prev.find(item =&gt; item.id === product.id);
+    if (existing) {
+      return prev.map(item =&gt;
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+    // If product is new to cart, add it with quantity 1
+    return [...prev, { ...product, quantity: 1 }];
+  });
+};</pre>
+
+  <h4>3. Checkout Form with Success State</h4>
+  <pre>// Checkout.jsx — Handle form submission
+const handleSubmit = (e) =&gt; {
+  e.preventDefault(); // Stops page from refreshing
+  setTimeout(() =&gt; {
+    setIsSuccess(true); // Show success screen
+    clearCart();        // Empty the cart after order
+  }, 1500); // 1.5 second delay to simulate server response
+};</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "The checkout collects user information (name, address, card). On submission we simulate a server response using setTimeout. After the delay, it shows an 'Order Confirmed' screen and clears the cart."</div>
+
+  <h3>Key Terms to Know</h3>
+  <ul>
+    <li><code>createContext()</code> — Creates a shared data container</li>
+    <li><code>useContext()</code> — Any component reads from that container</li>
+    <li><code>useState()</code> — Stores data that causes re-renders when it changes</li>
+    <li><code>useEffect()</code> — Runs side-effects (e.g. saving to localStorage) when data changes</li>
+    <li><code>localStorage</code> — Browser storage that persists between sessions</li>
+  </ul>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- MEMBER 2: MANJUNATH -->
+  <div class="member-section">
+  <h2>4. Manjunath — Home Page &amp; Product Page</h2>
+  <div class="member-card">
+    <div class="name">🎨 Manjunath</div>
+    <div class="role">UI Developer — Home Page &amp; Product Catalogue</div>
+    <div class="desc">Built the landing page (first thing users see) and the product catalogue page. Responsible for designing attractive layouts and making sure featured products are displayed correctly.</div>
+  </div>
+
+  <h3>What He Built</h3>
+  <ul>
+    <li><strong>Home.jsx</strong> — Hero section, features banner, featured products grid</li>
+    <li><strong>Products.jsx</strong> — Full product catalogue layout</li>
+    <li><strong>ProductCard.jsx</strong> — Reusable card component used on both Home and Products pages</li>
+  </ul>
+
+  <h3>Key Concepts to Explain</h3>
+
+  <h4>1. Hero Section with Animated Background Glows</h4>
+  <pre>// Home.jsx — Decorative glow blobs behind the hero text
+&lt;div style={{
+  position: 'absolute', top: '20%', left: '10%',
+  width: '400px', height: '400px',
+  background: 'rgba(99, 102, 241, 0.15)',  // purple glow
+  filter: 'blur(100px)',
+  borderRadius: '50%',
+  zIndex: -1  // Behind the text
+}} /&gt;</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "We created glowing blob effects using CSS blur and absolute positioning. This gives the hero section a modern, premium feel without using any images."</div>
+
+  <h4>2. Featured Products (Slice from Data)</h4>
+  <pre>// Home.jsx
+import { products } from '../data/products';
+
+// Only show the first 3 products on the home page
+const featuredProducts = products.slice(0, 3);</pre>
+
+  <h4>3. Reusable ProductCard Component</h4>
+  <pre>// ProductCard.jsx — A reusable card for showing one product
+const ProductCard = ({ product }) =&gt; {
+  const { addToCart } = useCart(); // Get addToCart from global cart
+
+  return (
+    &lt;div className="glass-card"&gt;
+      &lt;img src={product.image} alt={product.name} /&gt;
+      &lt;h3&gt;{product.name}&lt;/h3&gt;
+      &lt;span&gt;${product.price}&lt;/span&gt;
+      &lt;button onClick={() =&gt; addToCart(product)}&gt;
+        Add to Cart
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+};</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "ProductCard is a reusable component. We write it once and use it on both the Home page and the Products page. This is the core idea of React — build components once, reuse them everywhere."</div>
+
+  <h4>4. CSS Design System</h4>
+  <pre>/* index.css — Colour tokens defined in one place */
+:root {
+  --bg-primary:    #0a0a0c;  /* Main dark background */
+  --accent:        #6366f1;  /* Purple highlight colour */
+  --text-secondary:#a1a1aa;  /* Grey secondary text */
+  --glass-bg: rgba(20,20,24,0.7); /* Transparent card bg */
+}</pre>
+
+  <h3>Key Terms to Know</h3>
+  <ul>
+    <li><code>props</code> — Data passed into a component (e.g. the product object)</li>
+    <li><code>CSS Variables (--var)</code> — Reusable colour/spacing values in CSS</li>
+    <li><strong>Glassmorphism</strong> — The frosted glass visual effect used on cards</li>
+    <li><strong>Responsive grid</strong> — Layout that automatically adjusts columns based on screen width</li>
+    <li><code>array.slice(0,3)</code> — Gets only the first 3 items from an array</li>
+  </ul>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- MEMBER 3: MUSTAQEEM -->
+  <div class="member-section">
+  <h2>5. Mustaqeem — Shop Page (Search &amp; Filter)</h2>
+  <div class="member-card">
+    <div class="name">⚙️ Mustaqeem</div>
+    <div class="role">Logic Developer — Shop Page with Search &amp; Category Filtering</div>
+    <div class="desc">Built the interactive search and filter system on the Products/Shop page. Users can search by name or filter by category (Laptops, Audio, Smartphones, etc.).</div>
+  </div>
+
+  <h3>What He Built</h3>
+  <ul>
+    <li>Search bar with real-time filtering as user types</li>
+    <li>Category filter buttons (dynamically generated from product data)</li>
+    <li>Combined filter logic — search and category work together</li>
+    <li>"No products found" empty state with a clear filters button</li>
+  </ul>
+
+  <h3>Key Concepts to Explain</h3>
+
+  <h4>1. Dynamic Category Generation</h4>
+  <pre>// Products.jsx — Extract unique categories from product data automatically
+const categories = ['All', ...new Set(products.map(p =&gt; p.category))];
+// Result: ['All', 'Laptops', 'Audio', 'Smartphones', 'Accessories', 'Displays', 'Wearables']</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "<code>new Set()</code> automatically removes duplicate values. If we add a new product category in the data file, the filter button appears automatically — no extra code needed."</div>
+
+  <h4>2. Real-Time Search + Category Filter</h4>
+  <pre>// Products.jsx — Filter products based on both search AND category
+const filteredProducts = products.filter(product =&gt; {
+  const matchesSearch = product.name
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase());   // case-insensitive search
+
+  const matchesCategory =
+    selectedCategory === 'All' ||
+    product.category === selectedCategory; // category filter
+
+  return matchesSearch &amp;&amp; matchesCategory; // both must be true
+});</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "We use JavaScript's <code>.filter()</code> method. It tests every product against two conditions — does the name match the search term? And does the category match? Only products that pass BOTH are shown."</div>
+
+  <h4>3. Controlled Search Input</h4>
+  <pre>const [searchTerm, setSearchTerm] = useState('');
+const [selectedCategory, setSelectedCategory] = useState('All');
+
+&lt;input
+  value={searchTerm}
+  onChange={(e) =&gt; setSearchTerm(e.target.value)}
+  placeholder="Search products..."
+/&gt;</pre>
+
+  <h3>Key Terms to Know</h3>
+  <ul>
+    <li><code>useState</code> — Tracks search input and selected category</li>
+    <li><code>array.filter()</code> — Returns only elements that pass a test condition</li>
+    <li><code>new Set()</code> — Removes duplicate values from an array</li>
+    <li><strong>Controlled Component</strong> — An input whose value is managed by React state</li>
+    <li><strong>Real-time filtering</strong> — Results update instantly as you type</li>
+  </ul>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- MEMBER 4: MACHENDRA -->
+  <div class="member-section">
+  <h2>6. Machendra — Contact Us Page</h2>
+  <div class="member-card">
+    <div class="name">📋 Machendra</div>
+    <div class="role">Page Developer — Contact Us Page</div>
+    <div class="desc">Built the Contact Us page, including a functional contact form with validation and form state management, a FAQ accordion section, and contact info cards.</div>
+  </div>
+
+  <h3>What He Built</h3>
+  <ul>
+    <li>Contact form (name, email, message) with client-side validation</li>
+    <li>Success screen after form submission</li>
+    <li>Contact info cards (email, project details)</li>
+    <li>FAQ accordion — click to expand/collapse answers</li>
+  </ul>
+
+  <h3>Key Concepts to Explain</h3>
+
+  <h4>1. Controlled Form with Single State Object</h4>
+  <pre>// All form fields tracked in one state object
+const [form, setForm] = useState({ name: '', email: '', message: '' });
+
+// Single handler for all inputs — uses the input's "name" attribute
+const handleChange = (e) =&gt; {
+  setForm({ ...form, [e.target.name]: e.target.value });
+};</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "We use one state object for the entire form. The <code>[e.target.name]</code> dynamically uses the input's name attribute as the key — this avoids writing separate state for each field."</div>
+
+  <h4>2. Form Submission and Success State</h4>
+  <pre>const [submitted, setSubmitted] = useState(false);
+
+const handleSubmit = (e) =&gt; {
+  e.preventDefault(); // Prevent page reload
+  if (!form.name || !form.email || !form.message) return;
+  setSubmitted(true); // Switch to success screen
+};
+
+// Conditionally render success screen or the form
+{submitted ? (
+  &lt;div&gt;✅ Message Sent! Thanks, {form.name}!&lt;/div&gt;
+) : (
+  &lt;form onSubmit={handleSubmit}&gt;...&lt;/form&gt;
+)}</pre>
+
+  <h4>3. FAQ Accordion (Toggle Open / Close)</h4>
+  <pre>const [openFaq, setOpenFaq] = useState(null); // null = all closed
+
+// Click a FAQ to open it; click again to close it
+onClick={() =&gt; setOpenFaq(openFaq === i ? null : i)}
+
+// Only show the answer if this FAQ's index matches the open one
+{openFaq === i &amp;&amp; &lt;p&gt;{faq.answer}&lt;/p&gt;}</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "We track which FAQ is open using its index number. If you click the same FAQ again, we set it to null (nothing open). This creates the accordion effect."</div>
+
+  <h3>Key Terms to Know</h3>
+  <ul>
+    <li><code>e.preventDefault()</code> — Stops the default browser form submission (page refresh)</li>
+    <li><strong>Controlled form</strong> — React manages all input values via state</li>
+    <li><strong>Conditional rendering</strong> — Show different UI based on a condition</li>
+    <li><strong>Accordion</strong> — UI pattern where clicking shows/hides content</li>
+    <li><strong>Spread operator <code>(...)</code></strong> — Copies existing object properties when updating state</li>
+  </ul>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- MEMBER 5: ABUZAR -->
+  <div class="member-section">
+  <h2>7. Abuzar — About Us Page</h2>
+  <div class="member-card">
+    <div class="name">📋 Abuzar</div>
+    <div class="role">Page Developer — About Us Page</div>
+    <div class="desc">Built the About Us page, showcasing the project's mission, team members, and core values. Used React component patterns to render data-driven cards from arrays.</div>
+  </div>
+
+  <h3>What He Built</h3>
+  <ul>
+    <li>Hero section with project description</li>
+    <li>Values section (4 cards: Innovation, Speed, Trust, Community)</li>
+    <li>Team member cards (5 members with emoji avatars and roles)</li>
+    <li>College project badge/banner</li>
+  </ul>
+
+  <h3>Key Concepts to Explain</h3>
+
+  <h4>1. Data-Driven Rendering with Arrays</h4>
+  <pre>// Team data stored as an array of objects
+const team = [
+  { name: 'Malik Rehan Mulla', role: 'Cart &amp; Checkout', emoji: '💻' },
+  { name: 'Manjunath',         role: 'Home &amp; Product page', emoji: '🎨' },
+  { name: 'Mustaqeem',         role: 'Shop Page', emoji: '⚙️' },
+  { name: 'Machendra',         role: 'Contact Page', emoji: '📋' },
+  { name: 'Abuzar',            role: 'About Us Page', emoji: '📋' },
+];
+
+// Render each team member using .map()
+{team.map((member) =&gt; (
+  &lt;div key={member.name}&gt;
+    &lt;span&gt;{member.emoji}&lt;/span&gt;
+    &lt;h4&gt;{member.name}&lt;/h4&gt;
+    &lt;p&gt;{member.role}&lt;/p&gt;
+  &lt;/div&gt;
+))}</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "Instead of writing 5 separate HTML cards by hand, we store team members in a JavaScript array. Then <code>.map()</code> automatically generates a card for each member. Adding a new member to the array makes a card appear automatically."</div>
+
+  <h4>2. Values Section with Icon Components</h4>
+  <pre>// Values data includes JSX icon components from lucide-react
+const values = [
+  { icon: &lt;Cpu size={28} /&gt;,       title: 'Innovation', desc: '...' },
+  { icon: &lt;Zap size={28} /&gt;,       title: 'Speed',      desc: '...' },
+  { icon: &lt;ShieldCheck size={28}/&gt;, title: 'Trust',      desc: '...' },
+  { icon: &lt;Users size={28} /&gt;,     title: 'Community',  desc: '...' },
+];</pre>
+
+  <h3>Key Terms to Know</h3>
+  <ul>
+    <li><code>array.map()</code> — Converts an array of data into an array of JSX elements</li>
+    <li><code>key</code> prop — Required unique identifier when rendering lists in React</li>
+    <li><strong>Data-driven UI</strong> — UI is generated from data, not manually written HTML</li>
+    <li><strong>Icon component</strong> — A React component that renders an SVG icon (from lucide-react)</li>
+  </ul>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- HOW IT ALL WORKS TOGETHER -->
+  <div class="member-section">
+  <h2>8. How the Whole App Works Together</h2>
+
+  <h3>App Flow</h3>
+  <pre>User opens website
+     ↓
+main.jsx starts the app, wraps everything in &lt;CartProvider&gt;
+     ↓
+App.jsx sets up routing:
+  /          → Home.jsx        (Manjunath)
+  /products  → Products.jsx    (Mustaqeem + Manjunath)
+  /checkout  → Checkout.jsx    (Malik Rehan)
+  /about     → AboutUs.jsx     (Abuzar)
+  /contact   → ContactUs.jsx   (Machendra)
+     ↓
+Navbar.jsx + Footer.jsx appear on every page
+     ↓
+User clicks "Add to Cart" → CartContext updates global state
+     ↓
+Cart icon badge in Navbar updates automatically
+     ↓
+User clicks cart icon → CartModal.jsx opens
+     ↓
+User clicks "Proceed to Checkout" → Checkout.jsx
+     ↓
+User fills form and submits → Success screen + cart cleared</pre>
+
+  <h3>How Routing Works (React Router)</h3>
+  <pre>// App.jsx — Each URL path loads a different page component
+&lt;Routes&gt;
+  &lt;Route path="/"          element={&lt;Home /&gt;}      /&gt;
+  &lt;Route path="/products"  element={&lt;Products /&gt;}  /&gt;
+  &lt;Route path="/checkout"  element={&lt;Checkout /&gt;}  /&gt;
+  &lt;Route path="/about"     element={&lt;AboutUs /&gt;}   /&gt;
+  &lt;Route path="/contact"   element={&lt;ContactUs /&gt;} /&gt;
+&lt;/Routes&gt;</pre>
+  <div class="tip">💡 <strong>Explain to sir:</strong> "React Router lets us create multiple pages in a single HTML file. When the URL changes, React swaps which component is displayed without reloading the browser. This is called a Single Page Application (SPA)."</div>
+  </div>
+
+  <hr class="section-divider"/>
+
+  <!-- PRESENTATION TIPS -->
+  <div class="member-section">
+  <h2>9. Presentation Tips &amp; FAQ Prep</h2>
+
+  <h3>What Each Member Should Demo</h3>
+  <table>
+    <tr><th>Member</th><th>Open This Page</th><th>Key Thing to Demonstrate</th></tr>
+    <tr><td><strong>Malik Rehan</strong></td><td>/products → Cart → /checkout</td><td>Add items, change quantity, proceed to checkout, show success screen</td></tr>
+    <tr><td><strong>Manjunath</strong></td><td>/ (Home) → /products</td><td>Hero animations, featured products, full grid layout</td></tr>
+    <tr><td><strong>Mustaqeem</strong></td><td>/products</td><td>Type in search, click category buttons, show empty state</td></tr>
+    <tr><td><strong>Machendra</strong></td><td>/contact</td><td>Fill and submit form, click FAQ items to expand/collapse</td></tr>
+    <tr><td><strong>Abuzar</strong></td><td>/about</td><td>Scroll through value cards, point out team member cards</td></tr>
+  </table>
+
+  <h3>Common Questions — Prepare These Answers</h3>
+  <ul>
+    <li><strong>"What is React?"</strong> — A JavaScript library to build fast, interactive web UIs using reusable components.</li>
+    <li><strong>"What is a Component?"</strong> — A reusable piece of UI (like a card, navbar, or button) that can be used multiple times across pages.</li>
+    <li><strong>"How does the cart work?"</strong> — React Context API stores cart data globally. Any component can read from or update the cart.</li>
+    <li><strong>"Is this a real store?"</strong> — This is a demo project. No real payment is processed. The checkout simulates an order flow.</li>
+    <li><strong>"What tools did you use?"</strong> — React JS, Vite (build tool), React Router (navigation), CSS Variables (theming), localStorage (data persistence).</li>
+    <li><strong>"How is it different from plain HTML?"</strong> — React uses a Virtual DOM for fast updates, components for reusability, and state for interactivity — impossible to replicate cleanly with plain HTML.</li>
+    <li><strong>"Who did what?"</strong> — Each member had a dedicated page/feature. We integrated everything through shared components (Navbar, Footer) and CartContext.</li>
+  </ul>
+  </div>
+
+  <!-- DOCUMENT FOOTER -->
+  <hr class="section-divider"/>
+  <div style="text-align:center; margin-top:2rem; padding-top:1rem; color:#6b7280; font-size:0.85rem;">
+    <p><strong>TechNova E-Commerce</strong> — College Exam Project &nbsp;·&nbsp; React JS &nbsp;·&nbsp; March 2026</p>
+    <p>Document prepared for Principal presentation. All team members should review their section.</p>
+  </div>
+
+</div>
+</body>
+</html>
